@@ -22,7 +22,11 @@ export default defineConfig(({ mode }) => {
   // `vite build --mode native` builds for the Capacitor iOS/Android shell: the app ships inside the native
   // bundle, so there is no service worker or web manifest, and the output goes to its own folder.
   const native = mode === 'native';
+  // Path the site is served under. "/" locally and in the iOS app; the GitHub Pages workflow sets
+  // BASE_PATH=/<repo>/ because Pages serves the site from https://<user>.github.io/<repo>/.
+  const base = native ? '/' : (process.env.BASE_PATH ?? '/');
   return {
+    base,
     build: native ? { outDir: 'dist-native', emptyOutDir: true } : undefined,
     plugins: [
       react(),
@@ -40,7 +44,8 @@ export default defineConfig(({ mode }) => {
             theme_color: '#0f172a',
             background_color: '#f8fafc',
             display: 'standalone',
-            start_url: '/',
+            start_url: base,
+            scope: base,
             icons: [
               { src: 'pwa-192.png', sizes: '192x192', type: 'image/png' },
               { src: 'pwa-512.png', sizes: '512x512', type: 'image/png' },
@@ -49,7 +54,7 @@ export default defineConfig(({ mode }) => {
           },
           workbox: {
             globPatterns: ['**/*.{js,css,html,svg,png,webmanifest}'],
-            navigateFallback: '/index.html',
+            navigateFallback: `${base}index.html`,
           },
         }),
     ],

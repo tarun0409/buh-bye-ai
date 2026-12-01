@@ -46,7 +46,7 @@ export function App() {
       <header className="sticky top-0 z-10 border-b border-slate-200 bg-white/80 pt-[env(safe-area-inset-top)] backdrop-blur dark:border-slate-800 dark:bg-slate-900/80">
         <div className="mx-auto flex max-w-3xl items-center justify-between gap-4 px-4 py-3">
           <div className="flex items-center gap-2.5">
-            <img src="/icon.svg" alt="" className="size-8" />
+            <img src={`${import.meta.env.BASE_URL}icon.svg`} alt="" className="size-8" />
             <div>
               <h1 className="text-base font-semibold leading-tight">Signal Remover</h1>
               <p className="text-xs text-slate-500 dark:text-slate-400">Strip AI labels, location and camera data from photos</p>

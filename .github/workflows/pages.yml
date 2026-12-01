@@ -1,0 +1,56 @@
+# Publishes the web app (PWA) to GitHub Pages: https://<user>.github.io/<repo>/
+# One-time setup: repository Settings → Pages → Build and deployment → Source: "GitHub Actions".
+# The site is static: photos are processed in the visitor's browser and never sent to GitHub or anyone else.
+name: Deploy web app
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['apps/web/**', 'packages/core/**', 'package-lock.json', '.github/workflows/pages.yml']
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Test core
+        run: npm test -w @signal-remover/core
+
+      - name: Build
+        run: npm run build -w @signal-remover/web
+        env:
+          BASE_PATH: /${{ github.event.repository.name }}/
+
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: apps/web/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
