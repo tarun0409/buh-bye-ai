@@ -1,0 +1,169 @@
+{
+  "file": "ultrahdr-gainmap.jpg",
+  "format": "jpeg",
+  "synthetic": true,
+  "description": "Ultra HDR v1.1-style: primary (EXIF, AI XMP, C2PA to strip) + gain map (own EXIF and extra XMP field to strip) + MPF preview image (to drop). Synthetic, approximate ISO 21496-1 payload.",
+  "sizeBytes": 7872,
+  "sha256": "a76ecbc723916499a61803c42a0564bed7d64ae5886e0750a077689c39b56603",
+  "dimensions": {
+    "width": 96,
+    "height": 64
+  },
+  "decoded": "96x64x3",
+  "pixelSha256": "311983808d2f99db545b03c10d188fcfac803ecb900979c0a93f51bcc8db1256",
+  "expectedOutcome": "clean",
+  "malformed": false,
+  "filenameSignal": false,
+  "orientation": {
+    "before": 1,
+    "afterFullClean": 1
+  },
+  "hdr": {
+    "detectedBy": [
+      "MPF secondary image",
+      "XMP hdrgm:Version",
+      "GContainer Item:Semantic=GainMap",
+      "APP2 ISO 21496-1"
+    ],
+    "layout": [
+      {
+        "role": "primary",
+        "offset": 0,
+        "length": 5160
+      },
+      {
+        "role": "gain-map",
+        "offset": 5160,
+        "length": 1735
+      },
+      {
+        "role": "preview",
+        "offset": 6895,
+        "length": 977
+      }
+    ],
+    "gainMap": {
+      "pixelSha256": "95cc0e8241234cd3aca217f44d3c1006c44d8779f82c8f18612dc863518cc940",
+      "keepXmp": [
+        "hdrgm:Version",
+        "hdrgm:GainMapMin",
+        "hdrgm:GainMapMax",
+        "hdrgm:Gamma",
+        "hdrgm:OffsetSDR",
+        "hdrgm:OffsetHDR",
+        "hdrgm:HDRCapacityMin",
+        "hdrgm:HDRCapacityMax",
+        "hdrgm:BaseRenditionIsHDR"
+      ],
+      "stripXmp": [
+        "xmp:CreatorTool"
+      ],
+      "stripSegments": [
+        "APP1 EXIF"
+      ],
+      "keepSegments": [
+        "APP2 ISO 21496-1"
+      ]
+    },
+    "primaryXmpAfterClean": [
+      "hdrgm:Version",
+      "Container:Directory"
+    ],
+    "afterFullClean": {
+      "images": [
+        "primary",
+        "gain-map"
+      ],
+      "containerItemLengthMatchesGainMap": true,
+      "mpfOffsetsValid": true
+    }
+  },
+  "strip": [
+    {
+      "id": "exif",
+      "container": "EXIF (IFD0 + ExifIFD + GPS)",
+      "categories": [
+        "ai-provenance",
+        "device",
+        "location",
+        "personal"
+      ],
+      "aiSignals": [
+        "Software names a generator",
+        "ImageDescription holds a prompt",
+        "UserComment mentions generator"
+      ],
+      "probes": [
+        "IFD0:Make",
+        "IFD0:Software",
+        "IFD0:Artist",
+        "ExifIFD:SerialNumber",
+        "GPS:GPSLatitude"
+      ]
+    },
+    {
+      "id": "xmp",
+      "container": "XMP packet",
+      "categories": [
+        "ai-provenance",
+        "personal"
+      ],
+      "aiSignals": [
+        "Iptc4xmpExt:DigitalSourceType = trainedAlgorithmicMedia",
+        "xmp:CreatorTool names a generator",
+        "dc:description holds a prompt"
+      ],
+      "probes": [
+        "XMP-iptcExt:DigitalSourceType",
+        "XMP-xmp:CreatorTool",
+        "XMP-dc:Description"
+      ],
+      "note": "AI fields inside the HDR XMP packet; packet is reduced, not dropped"
+    },
+    {
+      "id": "c2pa",
+      "container": "C2PA manifest store (JUMBF)",
+      "categories": [
+        "ai-provenance"
+      ],
+      "aiSignals": [
+        "C2PA manifest present",
+        "c2pa.actions digitalSourceType = trainedAlgorithmicMedia"
+      ],
+      "probes": [
+        "JUMBF:JUMDLabel",
+        "CBOR:ActionsDigitalSourceType",
+        "CBOR:Claim_Generator_InfoName"
+      ],
+      "unsigned": true,
+      "segments": 1
+    }
+  ],
+  "keep": [
+    {
+      "container": "APP0 JFIF",
+      "probes": [
+        "JFIF:JFIFVersion"
+      ]
+    },
+    {
+      "container": "ICC profile",
+      "probes": [
+        "ICC-header:ProfileVersion"
+      ]
+    },
+    {
+      "container": "APP2 MPF index",
+      "probes": [
+        "MPF0:NumberOfImages"
+      ]
+    },
+    {
+      "container": "XMP hdrgm:Version + GContainer directory",
+      "probes": [
+        "XMP-hdrgm:Version",
+        "XMP-GContainer:DirectoryItemSemantic"
+      ]
+    }
+  ]
+}

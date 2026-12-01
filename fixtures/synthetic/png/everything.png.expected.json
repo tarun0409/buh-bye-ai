@@ -1,0 +1,139 @@
+{
+  "file": "everything.png",
+  "format": "png",
+  "synthetic": true,
+  "description": "All PNG metadata kinds; XMP iTXt is zlib-compressed.",
+  "sizeBytes": 17272,
+  "sha256": "151767bf9969ac406325a15f88b778d03e6f4d293397dd89aeab51a588378d7c",
+  "dimensions": {
+    "width": 96,
+    "height": 64
+  },
+  "decoded": "96x64x3",
+  "pixelSha256": "2b2164f60ba075a102da2d091a15656bf0188b57f737997b85066d620dd5eea1",
+  "expectedOutcome": "clean",
+  "malformed": false,
+  "filenameSignal": false,
+  "orientation": {
+    "before": 1,
+    "afterFullClean": 1
+  },
+  "strip": [
+    {
+      "id": "c2pa",
+      "container": "C2PA manifest store (JUMBF)",
+      "categories": [
+        "ai-provenance"
+      ],
+      "aiSignals": [
+        "C2PA manifest present",
+        "c2pa.actions digitalSourceType = trainedAlgorithmicMedia"
+      ],
+      "probes": [
+        "JUMBF:JUMDLabel",
+        "CBOR:ActionsDigitalSourceType",
+        "CBOR:Claim_Generator_InfoName"
+      ],
+      "unsigned": true
+    },
+    {
+      "id": "exif",
+      "container": "EXIF (IFD0 + ExifIFD + GPS)",
+      "categories": [
+        "ai-provenance",
+        "device",
+        "location",
+        "personal"
+      ],
+      "aiSignals": [
+        "Software names a generator",
+        "ImageDescription holds a prompt",
+        "UserComment mentions generator"
+      ],
+      "probes": [
+        "IFD0:Make",
+        "IFD0:Software",
+        "IFD0:Artist",
+        "ExifIFD:SerialNumber",
+        "GPS:GPSLatitude"
+      ]
+    },
+    {
+      "id": "xmp",
+      "container": "XMP packet",
+      "categories": [
+        "ai-provenance",
+        "personal"
+      ],
+      "aiSignals": [
+        "Iptc4xmpExt:DigitalSourceType = trainedAlgorithmicMedia",
+        "xmp:CreatorTool names a generator",
+        "dc:description holds a prompt"
+      ],
+      "probes": [
+        "XMP-iptcExt:DigitalSourceType",
+        "XMP-xmp:CreatorTool",
+        "XMP-dc:Description"
+      ]
+    },
+    {
+      "id": "png-parameters",
+      "container": "PNG tEXt \"parameters\" (A1111-style)",
+      "categories": [
+        "ai-provenance"
+      ],
+      "aiSignals": [
+        "Stable Diffusion generation parameters"
+      ],
+      "probes": [
+        "PNG:Parameters"
+      ]
+    },
+    {
+      "id": "png-comfyui",
+      "container": "PNG tEXt \"prompt\" + \"workflow\" (ComfyUI-style)",
+      "categories": [
+        "ai-provenance"
+      ],
+      "aiSignals": [
+        "ComfyUI prompt graph",
+        "ComfyUI workflow graph"
+      ],
+      "probes": [
+        "PNG:Prompt",
+        "PNG:Workflow"
+      ]
+    },
+    {
+      "id": "png-time",
+      "container": "PNG tIME",
+      "categories": [
+        "personal"
+      ],
+      "aiSignals": [],
+      "probes": [
+        "PNG:ModifyDate"
+      ]
+    }
+  ],
+  "keep": [
+    {
+      "container": "ICC profile",
+      "probes": [
+        "ICC-header:ProfileVersion"
+      ]
+    },
+    {
+      "container": "PNG gAMA",
+      "probes": [
+        "PNG:Gamma"
+      ]
+    },
+    {
+      "container": "PNG pHYs",
+      "probes": [
+        "PNG-pHYs:PixelsPerUnitX"
+      ]
+    }
+  ]
+}

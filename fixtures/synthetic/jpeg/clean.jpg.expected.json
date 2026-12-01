@@ -1,0 +1,36 @@
+{
+  "file": "clean.jpg",
+  "format": "jpeg",
+  "synthetic": true,
+  "description": "Control: no strippable metadata. Output should be byte-identical.",
+  "sizeBytes": 1349,
+  "sha256": "7629886cde361202831a2f56c37b37b79227d7b39fb9e8c48f22507c5fbca183",
+  "dimensions": {
+    "width": 96,
+    "height": 64
+  },
+  "decoded": "96x64x3",
+  "pixelSha256": "311983808d2f99db545b03c10d188fcfac803ecb900979c0a93f51bcc8db1256",
+  "expectedOutcome": "clean",
+  "malformed": false,
+  "filenameSignal": false,
+  "orientation": {
+    "before": 1,
+    "afterFullClean": 1
+  },
+  "strip": [],
+  "keep": [
+    {
+      "container": "APP0 JFIF",
+      "probes": [
+        "JFIF:JFIFVersion"
+      ]
+    },
+    {
+      "container": "ICC profile",
+      "probes": [
+        "ICC-header:ProfileVersion"
+      ]
+    }
+  ]
+}

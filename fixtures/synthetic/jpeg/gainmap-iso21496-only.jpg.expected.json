@@ -1,0 +1,100 @@
+{
+  "file": "gainmap-iso21496-only.jpg",
+  "format": "jpeg",
+  "synthetic": true,
+  "description": "Gain map signalled only by MPF + ISO 21496-1 (no XMP). Cleaner must still detect and keep HDR.",
+  "sizeBytes": 2518,
+  "sha256": "75660bfcb58f1b18694dd733e36c08584b0fe0087abf7010b9f014c6e55796ff",
+  "dimensions": {
+    "width": 96,
+    "height": 64
+  },
+  "decoded": "96x64x3",
+  "pixelSha256": "311983808d2f99db545b03c10d188fcfac803ecb900979c0a93f51bcc8db1256",
+  "expectedOutcome": "clean",
+  "malformed": false,
+  "filenameSignal": false,
+  "orientation": {
+    "before": 1,
+    "afterFullClean": 1
+  },
+  "hdr": {
+    "detectedBy": [
+      "MPF secondary image",
+      "APP2 ISO 21496-1"
+    ],
+    "layout": [
+      {
+        "role": "primary",
+        "offset": 0,
+        "length": 2061
+      },
+      {
+        "role": "gain-map",
+        "offset": 2061,
+        "length": 457
+      }
+    ],
+    "gainMap": {
+      "pixelSha256": "95cc0e8241234cd3aca217f44d3c1006c44d8779f82c8f18612dc863518cc940",
+      "keepXmp": [],
+      "stripXmp": [],
+      "stripSegments": [],
+      "keepSegments": [
+        "APP2 ISO 21496-1"
+      ]
+    },
+    "primaryXmpAfterClean": [],
+    "afterFullClean": {
+      "images": [
+        "primary",
+        "gain-map"
+      ],
+      "mpfOffsetsValid": true
+    }
+  },
+  "strip": [
+    {
+      "id": "exif",
+      "container": "EXIF (IFD0 + ExifIFD + GPS)",
+      "categories": [
+        "ai-provenance",
+        "device",
+        "location",
+        "personal"
+      ],
+      "aiSignals": [
+        "Software names a generator",
+        "ImageDescription holds a prompt",
+        "UserComment mentions generator"
+      ],
+      "probes": [
+        "IFD0:Make",
+        "IFD0:Software",
+        "IFD0:Artist",
+        "ExifIFD:SerialNumber",
+        "GPS:GPSLatitude"
+      ]
+    }
+  ],
+  "keep": [
+    {
+      "container": "APP0 JFIF",
+      "probes": [
+        "JFIF:JFIFVersion"
+      ]
+    },
+    {
+      "container": "ICC profile",
+      "probes": [
+        "ICC-header:ProfileVersion"
+      ]
+    },
+    {
+      "container": "APP2 MPF index",
+      "probes": [
+        "MPF0:NumberOfImages"
+      ]
+    }
+  ]
+}

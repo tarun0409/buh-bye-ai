@@ -1,0 +1,11 @@
+node_modules/
+dist/
+dist-native/
+coverage/
+*.log
+.DS_Store
+.vite/
+# Real-world samples may carry personal data or third-party content: keep them local.
+fixtures/real/**
+!fixtures/real/README.md
+!fixtures/real/manifest.example.json

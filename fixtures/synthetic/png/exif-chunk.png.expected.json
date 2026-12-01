@@ -1,0 +1,65 @@
+{
+  "file": "exif-chunk.png",
+  "format": "png",
+  "synthetic": true,
+  "description": "EXIF in eXIf chunk.",
+  "sizeBytes": 14533,
+  "sha256": "53f7a2076f55db907385e84bcf9fd5dea99288c19f711f73eaf55200f088ad64",
+  "dimensions": {
+    "width": 96,
+    "height": 64
+  },
+  "decoded": "96x64x3",
+  "pixelSha256": "2b2164f60ba075a102da2d091a15656bf0188b57f737997b85066d620dd5eea1",
+  "expectedOutcome": "clean",
+  "malformed": false,
+  "filenameSignal": false,
+  "orientation": {
+    "before": 1,
+    "afterFullClean": 1
+  },
+  "strip": [
+    {
+      "id": "exif",
+      "container": "EXIF (IFD0 + ExifIFD + GPS)",
+      "categories": [
+        "ai-provenance",
+        "device",
+        "location",
+        "personal"
+      ],
+      "aiSignals": [
+        "Software names a generator",
+        "ImageDescription holds a prompt",
+        "UserComment mentions generator"
+      ],
+      "probes": [
+        "IFD0:Make",
+        "IFD0:Software",
+        "IFD0:Artist",
+        "ExifIFD:SerialNumber",
+        "GPS:GPSLatitude"
+      ]
+    }
+  ],
+  "keep": [
+    {
+      "container": "ICC profile",
+      "probes": [
+        "ICC-header:ProfileVersion"
+      ]
+    },
+    {
+      "container": "PNG gAMA",
+      "probes": [
+        "PNG:Gamma"
+      ]
+    },
+    {
+      "container": "PNG pHYs",
+      "probes": [
+        "PNG-pHYs:PixelsPerUnitX"
+      ]
+    }
+  ]
+}

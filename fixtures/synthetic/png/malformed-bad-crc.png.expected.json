@@ -1,0 +1,50 @@
+{
+  "file": "malformed-bad-crc.png",
+  "format": "png",
+  "synthetic": true,
+  "description": "tEXt chunk with a corrupted CRC. Acceptable: drop the chunk (it is stripped anyway) or reject. Never pass it through.",
+  "sizeBytes": 14221,
+  "sha256": "26e25bdae4099934f68ffafa170b756285c496b4aa7643727effe21d15f61051",
+  "expectedOutcome": "clean-or-reject",
+  "malformed": true,
+  "filenameSignal": false,
+  "orientation": {
+    "before": 1,
+    "afterFullClean": 1
+  },
+  "strip": [
+    {
+      "id": "png-parameters",
+      "container": "PNG tEXt \"parameters\" (A1111-style)",
+      "categories": [
+        "ai-provenance"
+      ],
+      "aiSignals": [
+        "Stable Diffusion generation parameters"
+      ],
+      "probes": [
+        "PNG:Parameters"
+      ]
+    }
+  ],
+  "keep": [
+    {
+      "container": "ICC profile",
+      "probes": [
+        "ICC-header:ProfileVersion"
+      ]
+    },
+    {
+      "container": "PNG gAMA",
+      "probes": [
+        "PNG:Gamma"
+      ]
+    },
+    {
+      "container": "PNG pHYs",
+      "probes": [
+        "PNG-pHYs:PixelsPerUnitX"
+      ]
+    }
+  ]
+}

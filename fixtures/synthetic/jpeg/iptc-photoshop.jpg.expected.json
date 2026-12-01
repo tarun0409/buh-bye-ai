@@ -1,0 +1,54 @@
+{
+  "file": "iptc-photoshop.jpg",
+  "format": "jpeg",
+  "synthetic": true,
+  "description": "APP13 Photoshop 3.0 IRB with IPTC-IIM.",
+  "sizeBytes": 1571,
+  "sha256": "7056097819a838ea6f8a35e29542a944222381ab9a2be046bc7ad2bb203463a1",
+  "dimensions": {
+    "width": 96,
+    "height": 64
+  },
+  "decoded": "96x64x3",
+  "pixelSha256": "311983808d2f99db545b03c10d188fcfac803ecb900979c0a93f51bcc8db1256",
+  "expectedOutcome": "clean",
+  "malformed": false,
+  "filenameSignal": false,
+  "orientation": {
+    "before": 1,
+    "afterFullClean": 1
+  },
+  "strip": [
+    {
+      "id": "iptc",
+      "container": "IPTC-IIM in Photoshop IRB",
+      "categories": [
+        "ai-provenance",
+        "personal"
+      ],
+      "aiSignals": [
+        "OriginatingProgram names a generator",
+        "Caption holds a prompt"
+      ],
+      "probes": [
+        "IPTC:By-line",
+        "IPTC:Caption-Abstract",
+        "IPTC:OriginatingProgram"
+      ]
+    }
+  ],
+  "keep": [
+    {
+      "container": "APP0 JFIF",
+      "probes": [
+        "JFIF:JFIFVersion"
+      ]
+    },
+    {
+      "container": "ICC profile",
+      "probes": [
+        "ICC-header:ProfileVersion"
+      ]
+    }
+  ]
+}

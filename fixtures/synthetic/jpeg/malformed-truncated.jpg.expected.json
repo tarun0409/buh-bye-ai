@@ -1,0 +1,17 @@
+{
+  "file": "malformed-truncated.jpg",
+  "format": "jpeg",
+  "synthetic": true,
+  "description": "everything.jpg cut at 60%. Must fail safely, never emit a file.",
+  "sizeBytes": 2859,
+  "sha256": "6c814528f19eff9fdaa543ab00cfa1d6b9ad2913f42fee689f8d86d8adb767cf",
+  "expectedOutcome": "reject",
+  "malformed": true,
+  "filenameSignal": false,
+  "orientation": {
+    "before": 1,
+    "afterFullClean": 1
+  },
+  "strip": [],
+  "keep": []
+}

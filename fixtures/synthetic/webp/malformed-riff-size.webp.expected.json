@@ -1,0 +1,17 @@
+{
+  "file": "malformed-riff-size.webp",
+  "format": "webp",
+  "synthetic": true,
+  "description": "RIFF size field claims 1000 bytes more than the file holds.",
+  "sizeBytes": 3748,
+  "sha256": "adffc6bcbda2d8db15aaededfe5ac677ec84c12bc0106ba390de30c1aaf7586e",
+  "expectedOutcome": "reject",
+  "malformed": true,
+  "filenameSignal": false,
+  "orientation": {
+    "before": 1,
+    "afterFullClean": 1
+  },
+  "strip": [],
+  "keep": []
+}

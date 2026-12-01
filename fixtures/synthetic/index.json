@@ -1,0 +1,267 @@
+{
+  "generatedBy": "fixtures/scripts/generate.mjs",
+  "sharp": "0.35.6",
+  "count": 33,
+  "fixtures": [
+    {
+      "file": "jpeg/clean.jpg",
+      "outcome": "clean",
+      "strip": [],
+      "bytes": 1349
+    },
+    {
+      "file": "jpeg/exif-full.jpg",
+      "outcome": "clean",
+      "strip": [
+        "exif"
+      ],
+      "bytes": 1935
+    },
+    {
+      "file": "jpeg/exif-orientation-6.jpg",
+      "outcome": "clean",
+      "strip": [
+        "exif-orientation"
+      ],
+      "bytes": 1411
+    },
+    {
+      "file": "jpeg/xmp-ai-source.jpg",
+      "outcome": "clean",
+      "strip": [
+        "xmp"
+      ],
+      "bytes": 2704
+    },
+    {
+      "file": "jpeg/xmp-extended.jpg",
+      "outcome": "clean",
+      "strip": [
+        "xmp",
+        "xmp-extended"
+      ],
+      "bytes": 113631
+    },
+    {
+      "file": "jpeg/iptc-photoshop.jpg",
+      "outcome": "clean",
+      "strip": [
+        "iptc"
+      ],
+      "bytes": 1571
+    },
+    {
+      "file": "jpeg/c2pa-manifest.jpg",
+      "outcome": "clean",
+      "strip": [
+        "c2pa"
+      ],
+      "bytes": 2556
+    },
+    {
+      "file": "jpeg/c2pa-multisegment.jpg",
+      "outcome": "clean",
+      "strip": [
+        "c2pa"
+      ],
+      "bytes": 152619
+    },
+    {
+      "file": "jpeg/comment.jpg",
+      "outcome": "clean",
+      "strip": [
+        "comment"
+      ],
+      "bytes": 1395
+    },
+    {
+      "file": "jpeg/everything.jpg",
+      "outcome": "clean",
+      "strip": [
+        "exif",
+        "xmp",
+        "c2pa",
+        "iptc",
+        "comment"
+      ],
+      "bytes": 4765
+    },
+    {
+      "file": "jpeg/DALL·E 2025-01-01 12.00.00 - synthetic fixture.jpg",
+      "outcome": "clean",
+      "strip": [
+        "xmp"
+      ],
+      "bytes": 2704
+    },
+    {
+      "file": "jpeg/malformed-truncated.jpg",
+      "outcome": "reject",
+      "strip": [],
+      "bytes": 2859
+    },
+    {
+      "file": "jpeg/malformed-segment-overrun.jpg",
+      "outcome": "reject",
+      "strip": [],
+      "bytes": 16
+    },
+    {
+      "file": "jpeg/ultrahdr-gainmap.jpg",
+      "outcome": "clean",
+      "strip": [
+        "exif",
+        "xmp",
+        "c2pa"
+      ],
+      "bytes": 7872
+    },
+    {
+      "file": "jpeg/gainmap-iso21496-only.jpg",
+      "outcome": "clean",
+      "strip": [
+        "exif"
+      ],
+      "bytes": 2518
+    },
+    {
+      "file": "png/clean.png",
+      "outcome": "clean",
+      "strip": [],
+      "bytes": 13945
+    },
+    {
+      "file": "png/a1111-parameters.png",
+      "outcome": "clean",
+      "strip": [
+        "png-parameters"
+      ],
+      "bytes": 14221
+    },
+    {
+      "file": "png/comfyui-workflow.png",
+      "outcome": "clean",
+      "strip": [
+        "png-comfyui"
+      ],
+      "bytes": 14496
+    },
+    {
+      "file": "png/novelai-style.png",
+      "outcome": "clean",
+      "strip": [
+        "png-novelai"
+      ],
+      "bytes": 14183
+    },
+    {
+      "file": "png/itxt-xmp.png",
+      "outcome": "clean",
+      "strip": [
+        "xmp"
+      ],
+      "bytes": 15301
+    },
+    {
+      "file": "png/exif-chunk.png",
+      "outcome": "clean",
+      "strip": [
+        "exif"
+      ],
+      "bytes": 14533
+    },
+    {
+      "file": "png/c2pa-cabx.png",
+      "outcome": "clean",
+      "strip": [
+        "c2pa"
+      ],
+      "bytes": 15152
+    },
+    {
+      "file": "png/everything.png",
+      "outcome": "clean",
+      "strip": [
+        "c2pa",
+        "exif",
+        "xmp",
+        "png-parameters",
+        "png-comfyui",
+        "png-time"
+      ],
+      "bytes": 17272
+    },
+    {
+      "file": "png/Gemini_Generated_Image_synthetic.png",
+      "outcome": "clean",
+      "strip": [],
+      "bytes": 13945
+    },
+    {
+      "file": "png/malformed-bad-crc.png",
+      "outcome": "clean-or-reject",
+      "strip": [
+        "png-parameters"
+      ],
+      "bytes": 14221
+    },
+    {
+      "file": "png/malformed-no-iend.png",
+      "outcome": "reject",
+      "strip": [],
+      "bytes": 17260
+    },
+    {
+      "file": "webp/clean-simple.webp",
+      "outcome": "clean",
+      "strip": [],
+      "bytes": 124
+    },
+    {
+      "file": "webp/clean-icc.webp",
+      "outcome": "clean",
+      "strip": [],
+      "bytes": 630
+    },
+    {
+      "file": "webp/exif.webp",
+      "outcome": "clean",
+      "strip": [
+        "exif"
+      ],
+      "bytes": 1214
+    },
+    {
+      "file": "webp/xmp.webp",
+      "outcome": "clean",
+      "strip": [
+        "xmp"
+      ],
+      "bytes": 1960
+    },
+    {
+      "file": "webp/c2pa.webp",
+      "outcome": "clean",
+      "strip": [
+        "c2pa"
+      ],
+      "bytes": 1346
+    },
+    {
+      "file": "webp/everything.webp",
+      "outcome": "clean",
+      "strip": [
+        "exif",
+        "xmp",
+        "c2pa"
+      ],
+      "bytes": 3748
+    },
+    {
+      "file": "webp/malformed-riff-size.webp",
+      "outcome": "reject",
+      "strip": [],
+      "bytes": 3748
+    }
+  ]
+}

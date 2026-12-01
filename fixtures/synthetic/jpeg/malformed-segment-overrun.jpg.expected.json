@@ -1,0 +1,17 @@
+{
+  "file": "malformed-segment-overrun.jpg",
+  "format": "jpeg",
+  "synthetic": true,
+  "description": "APP1 length field (16384) runs past end of file.",
+  "sizeBytes": 16,
+  "sha256": "9aa7b1f42652d8748c69b1902400b1a4b79a6148c75a48f74d8bb45b4379805c",
+  "expectedOutcome": "reject",
+  "malformed": true,
+  "filenameSignal": false,
+  "orientation": {
+    "before": 1,
+    "afterFullClean": 1
+  },
+  "strip": [],
+  "keep": []
+}

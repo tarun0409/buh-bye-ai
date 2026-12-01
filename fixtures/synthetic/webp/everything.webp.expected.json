@@ -1,0 +1,88 @@
+{
+  "file": "everything.webp",
+  "format": "webp",
+  "synthetic": true,
+  "description": "EXIF + XMP + C2PA with ICC.",
+  "sizeBytes": 3748,
+  "sha256": "976336b42af4e654bbcec4cb1740b1c63f86e6f1a783c6a2d7d77c8ed2b9d9d0",
+  "dimensions": {
+    "width": 96,
+    "height": 64
+  },
+  "decoded": "96x64x3",
+  "pixelSha256": "2b2164f60ba075a102da2d091a15656bf0188b57f737997b85066d620dd5eea1",
+  "expectedOutcome": "clean",
+  "malformed": false,
+  "filenameSignal": false,
+  "orientation": {
+    "before": 1,
+    "afterFullClean": 1
+  },
+  "strip": [
+    {
+      "id": "exif",
+      "container": "EXIF (IFD0 + ExifIFD + GPS)",
+      "categories": [
+        "ai-provenance",
+        "device",
+        "location",
+        "personal"
+      ],
+      "aiSignals": [
+        "Software names a generator",
+        "ImageDescription holds a prompt",
+        "UserComment mentions generator"
+      ],
+      "probes": [
+        "IFD0:Make",
+        "IFD0:Software",
+        "IFD0:Artist",
+        "ExifIFD:SerialNumber",
+        "GPS:GPSLatitude"
+      ]
+    },
+    {
+      "id": "xmp",
+      "container": "XMP packet",
+      "categories": [
+        "ai-provenance",
+        "personal"
+      ],
+      "aiSignals": [
+        "Iptc4xmpExt:DigitalSourceType = trainedAlgorithmicMedia",
+        "xmp:CreatorTool names a generator",
+        "dc:description holds a prompt"
+      ],
+      "probes": [
+        "XMP-iptcExt:DigitalSourceType",
+        "XMP-xmp:CreatorTool",
+        "XMP-dc:Description"
+      ]
+    },
+    {
+      "id": "c2pa",
+      "container": "C2PA manifest store (JUMBF)",
+      "categories": [
+        "ai-provenance"
+      ],
+      "aiSignals": [
+        "C2PA manifest present",
+        "c2pa.actions digitalSourceType = trainedAlgorithmicMedia"
+      ],
+      "probes": [
+        "JUMBF:JUMDLabel",
+        "CBOR:ActionsDigitalSourceType",
+        "CBOR:Claim_Generator_InfoName"
+      ],
+      "unsigned": true
+    }
+  ],
+  "keep": [
+    {
+      "container": "ICC profile",
+      "probes": [
+        "ICC-header:ProfileVersion"
+      ]
+    }
+  ]
+}

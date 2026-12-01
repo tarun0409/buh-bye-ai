@@ -1,0 +1,48 @@
+{
+  "file": "exif-orientation-6.jpg",
+  "format": "jpeg",
+  "synthetic": true,
+  "description": "Orientation=6. Cleaner must keep a minimal EXIF with Orientation only (or rotate losslessly).",
+  "sizeBytes": 1411,
+  "sha256": "2d9e27ffb03b327738a8ebfc04b194417932e5e1a07acb2c33a702841d13ed86",
+  "dimensions": {
+    "width": 96,
+    "height": 64
+  },
+  "decoded": "96x64x3",
+  "pixelSha256": "311983808d2f99db545b03c10d188fcfac803ecb900979c0a93f51bcc8db1256",
+  "expectedOutcome": "clean",
+  "malformed": false,
+  "filenameSignal": false,
+  "orientation": {
+    "before": 6,
+    "afterFullClean": 6
+  },
+  "strip": [
+    {
+      "id": "exif-orientation",
+      "container": "EXIF (IFD0 Orientation=6)",
+      "categories": [
+        "device"
+      ],
+      "aiSignals": [],
+      "probes": [
+        "IFD0:Make"
+      ]
+    }
+  ],
+  "keep": [
+    {
+      "container": "APP0 JFIF",
+      "probes": [
+        "JFIF:JFIFVersion"
+      ]
+    },
+    {
+      "container": "ICC profile",
+      "probes": [
+        "ICC-header:ProfileVersion"
+      ]
+    }
+  ]
+}

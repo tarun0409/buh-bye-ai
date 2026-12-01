@@ -1,0 +1,55 @@
+{
+  "file": "DALL·E 2025-01-01 12.00.00 - synthetic fixture.jpg",
+  "format": "jpeg",
+  "synthetic": true,
+  "description": "Generator-style filename (non-ASCII middle dot). Cleaner should flag and offer rename.",
+  "sizeBytes": 2704,
+  "sha256": "1ecf5d3852347a297d23891e99f1065f1160668f4cc60c7fd11eafefcae10776",
+  "dimensions": {
+    "width": 96,
+    "height": 64
+  },
+  "decoded": "96x64x3",
+  "pixelSha256": "311983808d2f99db545b03c10d188fcfac803ecb900979c0a93f51bcc8db1256",
+  "expectedOutcome": "clean",
+  "malformed": false,
+  "filenameSignal": true,
+  "orientation": {
+    "before": 1,
+    "afterFullClean": 1
+  },
+  "strip": [
+    {
+      "id": "xmp",
+      "container": "XMP packet",
+      "categories": [
+        "ai-provenance",
+        "personal"
+      ],
+      "aiSignals": [
+        "Iptc4xmpExt:DigitalSourceType = trainedAlgorithmicMedia",
+        "xmp:CreatorTool names a generator",
+        "dc:description holds a prompt"
+      ],
+      "probes": [
+        "XMP-iptcExt:DigitalSourceType",
+        "XMP-xmp:CreatorTool",
+        "XMP-dc:Description"
+      ]
+    }
+  ],
+  "keep": [
+    {
+      "container": "APP0 JFIF",
+      "probes": [
+        "JFIF:JFIFVersion"
+      ]
+    },
+    {
+      "container": "ICC profile",
+      "probes": [
+        "ICC-header:ProfileVersion"
+      ]
+    }
+  ]
+}

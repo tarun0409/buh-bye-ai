@@ -1,0 +1,69 @@
+{
+  "file": "xmp-extended.jpg",
+  "format": "jpeg",
+  "synthetic": true,
+  "description": "Main XMP + Extended XMP split over 2 APP1 segments (GUID D605E460F99CDAAED4C34F211931E609).",
+  "sizeBytes": 113631,
+  "sha256": "5a4732189c9d710beac3f314b640658507d363091600b0581e86f75cac2cee4d",
+  "dimensions": {
+    "width": 96,
+    "height": 64
+  },
+  "decoded": "96x64x3",
+  "pixelSha256": "311983808d2f99db545b03c10d188fcfac803ecb900979c0a93f51bcc8db1256",
+  "expectedOutcome": "clean",
+  "malformed": false,
+  "filenameSignal": false,
+  "orientation": {
+    "before": 1,
+    "afterFullClean": 1
+  },
+  "strip": [
+    {
+      "id": "xmp",
+      "container": "XMP packet",
+      "categories": [
+        "ai-provenance",
+        "personal"
+      ],
+      "aiSignals": [
+        "Iptc4xmpExt:DigitalSourceType = trainedAlgorithmicMedia",
+        "xmp:CreatorTool names a generator",
+        "dc:description holds a prompt"
+      ],
+      "probes": [
+        "XMP-iptcExt:DigitalSourceType",
+        "XMP-xmp:CreatorTool",
+        "XMP-dc:Description"
+      ]
+    },
+    {
+      "id": "xmp-extended",
+      "container": "Extended XMP (APP1 xmp/extension, multi-segment)",
+      "categories": [
+        "ai-provenance"
+      ],
+      "aiSignals": [
+        "Extended XMP carries generator history"
+      ],
+      "probes": [
+        "XMP-photoshop:History"
+      ],
+      "segments": 2
+    }
+  ],
+  "keep": [
+    {
+      "container": "APP0 JFIF",
+      "probes": [
+        "JFIF:JFIFVersion"
+      ]
+    },
+    {
+      "container": "ICC profile",
+      "probes": [
+        "ICC-header:ProfileVersion"
+      ]
+    }
+  ]
+}

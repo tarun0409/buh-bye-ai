@@ -1,0 +1,49 @@
+{
+  "file": "xmp.webp",
+  "format": "webp",
+  "synthetic": true,
+  "description": "XMP chunk; VP8X XMP flag set.",
+  "sizeBytes": 1960,
+  "sha256": "7bde7d6dacc728e45968795f1cfa458bf510f770470be02582e6c373c1ba1ad4",
+  "dimensions": {
+    "width": 96,
+    "height": 64
+  },
+  "decoded": "96x64x3",
+  "pixelSha256": "2b2164f60ba075a102da2d091a15656bf0188b57f737997b85066d620dd5eea1",
+  "expectedOutcome": "clean",
+  "malformed": false,
+  "filenameSignal": false,
+  "orientation": {
+    "before": 1,
+    "afterFullClean": 1
+  },
+  "strip": [
+    {
+      "id": "xmp",
+      "container": "XMP packet",
+      "categories": [
+        "ai-provenance",
+        "personal"
+      ],
+      "aiSignals": [
+        "Iptc4xmpExt:DigitalSourceType = trainedAlgorithmicMedia",
+        "xmp:CreatorTool names a generator",
+        "dc:description holds a prompt"
+      ],
+      "probes": [
+        "XMP-iptcExt:DigitalSourceType",
+        "XMP-xmp:CreatorTool",
+        "XMP-dc:Description"
+      ]
+    }
+  ],
+  "keep": [
+    {
+      "container": "ICC profile",
+      "probes": [
+        "ICC-header:ProfileVersion"
+      ]
+    }
+  ]
+}

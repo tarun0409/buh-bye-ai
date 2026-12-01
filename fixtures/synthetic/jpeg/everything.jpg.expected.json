@@ -1,0 +1,126 @@
+{
+  "file": "everything.jpg",
+  "format": "jpeg",
+  "synthetic": true,
+  "description": "All JPEG metadata kinds at once.",
+  "sizeBytes": 4765,
+  "sha256": "9a28286cb211f6aa1e6724cfd1f2f2d6fdf0f7ac438f94626f3395599bf69dc3",
+  "dimensions": {
+    "width": 96,
+    "height": 64
+  },
+  "decoded": "96x64x3",
+  "pixelSha256": "311983808d2f99db545b03c10d188fcfac803ecb900979c0a93f51bcc8db1256",
+  "expectedOutcome": "clean",
+  "malformed": false,
+  "filenameSignal": false,
+  "orientation": {
+    "before": 1,
+    "afterFullClean": 1
+  },
+  "strip": [
+    {
+      "id": "exif",
+      "container": "EXIF (IFD0 + ExifIFD + GPS)",
+      "categories": [
+        "ai-provenance",
+        "device",
+        "location",
+        "personal"
+      ],
+      "aiSignals": [
+        "Software names a generator",
+        "ImageDescription holds a prompt",
+        "UserComment mentions generator"
+      ],
+      "probes": [
+        "IFD0:Make",
+        "IFD0:Software",
+        "IFD0:Artist",
+        "ExifIFD:SerialNumber",
+        "GPS:GPSLatitude"
+      ]
+    },
+    {
+      "id": "xmp",
+      "container": "XMP packet",
+      "categories": [
+        "ai-provenance",
+        "personal"
+      ],
+      "aiSignals": [
+        "Iptc4xmpExt:DigitalSourceType = trainedAlgorithmicMedia",
+        "xmp:CreatorTool names a generator",
+        "dc:description holds a prompt"
+      ],
+      "probes": [
+        "XMP-iptcExt:DigitalSourceType",
+        "XMP-xmp:CreatorTool",
+        "XMP-dc:Description"
+      ]
+    },
+    {
+      "id": "c2pa",
+      "container": "C2PA manifest store (JUMBF)",
+      "categories": [
+        "ai-provenance"
+      ],
+      "aiSignals": [
+        "C2PA manifest present",
+        "c2pa.actions digitalSourceType = trainedAlgorithmicMedia"
+      ],
+      "probes": [
+        "JUMBF:JUMDLabel",
+        "CBOR:ActionsDigitalSourceType",
+        "CBOR:Claim_Generator_InfoName"
+      ],
+      "unsigned": true,
+      "segments": 1
+    },
+    {
+      "id": "iptc",
+      "container": "IPTC-IIM in Photoshop IRB",
+      "categories": [
+        "ai-provenance",
+        "personal"
+      ],
+      "aiSignals": [
+        "OriginatingProgram names a generator",
+        "Caption holds a prompt"
+      ],
+      "probes": [
+        "IPTC:By-line",
+        "IPTC:Caption-Abstract",
+        "IPTC:OriginatingProgram"
+      ]
+    },
+    {
+      "id": "comment",
+      "container": "JPEG COM",
+      "categories": [
+        "ai-provenance",
+        "personal"
+      ],
+      "aiSignals": [
+        "Comment names a generator"
+      ],
+      "probes": [
+        "File:Comment"
+      ]
+    }
+  ],
+  "keep": [
+    {
+      "container": "APP0 JFIF",
+      "probes": [
+        "JFIF:JFIFVersion"
+      ]
+    },
+    {
+      "container": "ICC profile",
+      "probes": [
+        "ICC-header:ProfileVersion"
+      ]
+    }
+  ]
+}

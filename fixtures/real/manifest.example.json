@@ -1,0 +1,23 @@
+{
+  "file": "example.png",
+  "format": "png",
+  "synthetic": false,
+  "source": "ChatGPT image generation, downloaded via the Download button",
+  "collectedOn": "2026-11-30",
+  "license": "own generation, local testing only",
+  "description": "What this sample is and why it is in the corpus.",
+  "expectedOutcome": "clean",
+  "malformed": false,
+  "filenameSignal": false,
+  "orientation": { "before": 1, "afterFullClean": 1 },
+  "strip": [
+    {
+      "id": "c2pa",
+      "container": "C2PA manifest store (JUMBF)",
+      "categories": ["ai-provenance"],
+      "aiSignals": ["C2PA manifest present"],
+      "probes": ["JUMBF:JUMDLabel"]
+    }
+  ],
+  "keep": [{ "container": "ICC profile", "probes": ["ICC-header:ProfileVersion"] }]
+}

@@ -1,0 +1,17 @@
+{
+  "file": "malformed-no-iend.png",
+  "format": "png",
+  "synthetic": true,
+  "description": "IEND chunk missing.",
+  "sizeBytes": 17260,
+  "sha256": "f2426a8b645c5f3547ccb5f753939f0af3834087fad006fc080f7431068966ea",
+  "expectedOutcome": "reject",
+  "malformed": true,
+  "filenameSignal": false,
+  "orientation": {
+    "before": 1,
+    "afterFullClean": 1
+  },
+  "strip": [],
+  "keep": []
+}
